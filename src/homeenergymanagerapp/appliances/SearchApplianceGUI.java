@@ -20,6 +20,7 @@ public class SearchApplianceGUI extends javax.swing.JFrame {
      */
     public SearchApplianceGUI() {
     initComponents();
+    BackgroundHelper.setBackground(this, "search_appliance_bg.png");
     resultTA.setEditable(false);    // results are read only
     }
 

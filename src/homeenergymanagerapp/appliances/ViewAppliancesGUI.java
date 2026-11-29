@@ -19,6 +19,7 @@ public class ViewAppliancesGUI extends javax.swing.JFrame {
      */
     public ViewAppliancesGUI() {
     initComponents();
+    BackgroundHelper.setBackground(this, "view_appliances_bg.png");
     displayTA.setEditable(false);   // the user can only read the list, not type in it
     showAllAppliances();
     }
