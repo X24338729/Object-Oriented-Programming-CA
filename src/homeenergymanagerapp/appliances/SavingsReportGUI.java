@@ -56,9 +56,9 @@ public class SavingsReportGUI extends javax.swing.JFrame {
         titleLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         titleLbl.setText("Savings Report");
 
-        rateLbl.setText("Electricity Rate (e/kWh):");
+        rateLbl.setText("Electricity Rate (€/kWh):");
 
-        generateBtn.setText("Genereate Report");
+        generateBtn.setText("Generate Report");
         generateBtn.addActionListener(this::generateBtnActionPerformed);
 
         reportTA.setColumns(20);
@@ -86,21 +86,20 @@ public class SavingsReportGUI extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(rateTF, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(292, 292, 292))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                        .addComponent(backBtn)
-                        .addGap(18, 18, 18)
-                        .addComponent(saveFileBtn)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(119, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(generateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 688, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(loadFileBtn)
-                        .addGap(18, 18, 18)
-                        .addComponent(exportBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(93, 93, 93))
+                        .addGap(12, 12, 12)
+                        .addComponent(backBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(generateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 688, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(saveFileBtn)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(loadFileBtn)
+                                .addGap(18, 18, 18)
+                                .addComponent(exportBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
             .addGroup(layout.createSequentialGroup()
                 .addGap(383, 383, 383)
                 .addComponent(titleLbl)
@@ -118,13 +117,13 @@ public class SavingsReportGUI extends javax.swing.JFrame {
                     .addComponent(generateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(backBtn)
                     .addComponent(saveFileBtn)
-                    .addComponent(exportBtn)
-                    .addComponent(loadFileBtn))
-                .addGap(35, 35, 35))
+                    .addComponent(loadFileBtn)
+                    .addComponent(exportBtn))
+                .addGap(49, 49, 49))
         );
 
         pack();
@@ -184,7 +183,7 @@ public class SavingsReportGUI extends javax.swing.JFrame {
         double totalSaving = ApplianceMenuGUI.manager.getTotalSavingOneHourLess(rate);
         reportTA.append("\nIf you use every appliance 1 hour less per day, you save: €"
                       + String.format("%.2f", totalSaving) + " per month");
-
+        reportTA.setCaretPosition(0);   // scroll back to the top of the report
     } catch (NumberFormatException e) {
         JOptionPane.showMessageDialog(this, "Please enter a number for the electricity rate (for example 0.35).");
     }

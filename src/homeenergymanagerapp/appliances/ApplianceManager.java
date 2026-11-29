@@ -135,7 +135,7 @@ public class ApplianceManager {
         appliances = (ArrayList<Appliance>) in.readObject();
         in.close();
     }
-    
+    // added by Alpsan so the main menu can open this section
     public void startGUI(){
     
         ApplianceMenuGUI AMGUI = new ApplianceMenuGUI();
