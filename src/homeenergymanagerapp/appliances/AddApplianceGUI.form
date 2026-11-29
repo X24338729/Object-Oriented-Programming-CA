@@ -31,13 +31,15 @@
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="103" groupAlignment="1" attributes="0">
-                      <Component id="backBtn" min="-2" max="-2" attributes="0"/>
                       <Group type="103" alignment="1" groupAlignment="0" attributes="0">
                           <Component id="roomLbl" min="-2" max="-2" attributes="0"/>
                           <Component id="nameLbl" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <Component id="hoursLbl" alignment="1" min="-2" max="-2" attributes="0"/>
                       <Component id="wattsLbl" min="-2" max="-2" attributes="0"/>
+                      <Group type="103" alignment="1" groupAlignment="0" attributes="0">
+                          <Component id="backBtn" min="-2" max="-2" attributes="0"/>
+                          <Component id="hoursLbl" min="-2" max="-2" attributes="0"/>
+                      </Group>
                   </Group>
                   <Component id="typeLbl" alignment="1" min="-2" pref="45" max="-2" attributes="0"/>
               </Group>
@@ -159,15 +161,15 @@
                           <Component id="lightingRB" alignment="3" min="-2" pref="35" max="-2" attributes="0"/>
                           <Component id="clearBtn" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="-2" pref="43" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="72" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="1" attributes="0">
                       <Component id="typeLbl" min="-2" pref="34" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="72" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="42" max="-2" attributes="0"/>
+                      <Component id="backBtn" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
                   </Group>
               </Group>
-              <Component id="backBtn" min="-2" max="-2" attributes="0"/>
-              <EmptySpace max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
