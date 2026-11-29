@@ -22,6 +22,7 @@ public class ApplianceMenuGUI extends javax.swing.JFrame {
      */
     public ApplianceMenuGUI() {
         initComponents();
+        BackgroundHelper.setBackground(this, "appliance_menu_bg.png");
     }
 
     /**

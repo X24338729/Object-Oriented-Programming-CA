@@ -3,22 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package homeenergymanagerapp;
-//Clean Energy package
-import consumption.ConsumptionTrackerFrame;
-import homeenergymanagerapp.cleanEnergy.*;
-
-//Saving App package
-
-
-//imports
-import homeenergymanagerapp.appliances.*;
-import javax.swing.SwingUtilities;
-
-
-
 /**
  *
- * @author 
+ * @author Alp Emre Ly
  */
 public class HomeEnergyManagerApp {
 

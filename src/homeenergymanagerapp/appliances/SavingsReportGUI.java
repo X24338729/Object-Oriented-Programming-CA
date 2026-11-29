@@ -24,6 +24,7 @@ public class SavingsReportGUI extends javax.swing.JFrame {
      */
     public SavingsReportGUI() {
     initComponents();
+    BackgroundHelper.setBackground(this, "savings_report_bg.png");
     reportTA.setEditable(false);    // the report is read only
     }
 

@@ -5,17 +5,18 @@
 package homeenergymanagerapp.cleanEnergy;
 
 import homeenergymanagerapp.HomeEnergyManagerApp;
-import static homeenergymanagerapp.cleanEnergy.OptionManager.heatPump;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import javax.swing.JOptionPane;
 
-
 /**
+ * Main window of the Clean Energy section.
+ * Uses CardLayout to show the Solar, Wind and Heat Pump panels.
  *
- * @author AlpsanKarademir
+ * @author Alpsan Karademir
  */
+
 public class CleanEnergyGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CleanEnergyGUI.class.getName());
@@ -25,6 +26,8 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
      */
     public CleanEnergyGUI() {
         initComponents();
+        
+        // Builds the window and shows the solar info text first
         Info_Field.setText("Solar Panels: Compare panel brands, enter how many panels you want and your yearly electricity use, and see your yearly savings and payback time.");
     }
 
@@ -69,6 +72,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         Search_Brand_Button = new javax.swing.JButton();
         Display_Brand_Button = new javax.swing.JButton();
         Saving_Histort_Button = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
         CE_heat_pump_card = new javax.swing.JPanel();
         Heat_Brand_Selector = new javax.swing.JComboBox<>();
         Heat_Brand_Field = new javax.swing.JTextField();
@@ -94,6 +98,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         Heat_Saving_Histort_Button = new javax.swing.JButton();
         COP_Label1 = new javax.swing.JLabel();
         Heat_Install_Field = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
         CE_wind_panel_card = new javax.swing.JPanel();
         Wind_Brand_Selector = new javax.swing.JComboBox<>();
         Wind_Brand_Field = new javax.swing.JTextField();
@@ -119,8 +124,10 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         Wind_Saving_Histort_Button = new javax.swing.JButton();
         Daily_Wind_Label = new javax.swing.JLabel();
         Wind_Install_Field = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         Info_Field = new javax.swing.JTextPane();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -130,11 +137,12 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
 
         CE_back_button.setBackground(new java.awt.Color(84, 110, 122));
         CE_back_button.setForeground(new java.awt.Color(255, 255, 255));
-        CE_back_button.setText("Back");
+        CE_back_button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_back_big.png"))); // NOI18N
         CE_back_button.setBorderPainted(false);
-        CE_back_button.setOpaque(true);
+        CE_back_button.setContentAreaFilled(false);
+        CE_back_button.setFocusPainted(false);
         CE_back_button.addActionListener(this::CE_back_buttonActionPerformed);
-        CE_panel.add(CE_back_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 9, 100, 35));
+        CE_panel.add(CE_back_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 9, 100, 40));
 
         CE_label.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         CE_label.setText("Clean Energy App");
@@ -147,15 +155,15 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         CE_solar_panel_button.setText("Solar Panel");
         CE_solar_panel_button.setOpaque(true);
         CE_solar_panel_button.addActionListener(this::CE_solar_panel_buttonActionPerformed);
-        CE_panel.add(CE_solar_panel_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 160, -1, -1));
+        CE_panel.add(CE_solar_panel_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 160, 110, -1));
 
         CE_wind_panel_button.setBackground(new java.awt.Color(236, 239, 241));
         CE_card_button_group.add(CE_wind_panel_button);
         CE_wind_panel_button.setForeground(new java.awt.Color(38, 50, 56));
-        CE_wind_panel_button.setText("Wind Panel");
+        CE_wind_panel_button.setText("Wind Turbine");
         CE_wind_panel_button.setOpaque(true);
         CE_wind_panel_button.addActionListener(this::CE_wind_panel_buttonActionPerformed);
-        CE_panel.add(CE_wind_panel_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 160, -1, -1));
+        CE_panel.add(CE_wind_panel_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 160, 110, -1));
 
         CE_heat_pump_button.setBackground(new java.awt.Color(236, 239, 241));
         CE_card_button_group.add(CE_heat_pump_button);
@@ -163,7 +171,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         CE_heat_pump_button.setText("Heat Pump");
         CE_heat_pump_button.setOpaque(true);
         CE_heat_pump_button.addActionListener(this::CE_heat_pump_buttonActionPerformed);
-        CE_panel.add(CE_heat_pump_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 160, -1, -1));
+        CE_panel.add(CE_heat_pump_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 160, 110, -1));
 
         CE_card_panel.setLayout(new java.awt.CardLayout());
 
@@ -171,111 +179,142 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         CE_solar_panel_card3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         Solar_Brand_Selector.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select a brand", "SunPower", "LG", "Panasonic", "Jinko Solar", "Qcells", "Trina Solar" }));
+        Solar_Brand_Selector.setBorder(null);
         Solar_Brand_Selector.addActionListener(this::Solar_Brand_SelectorActionPerformed);
         CE_solar_panel_card3.add(Solar_Brand_Selector, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 130, -1));
 
+        Brand_Field.setBorder(null);
         Brand_Field.addActionListener(this::Brand_FieldjTextField2ActionPerformed);
         CE_solar_panel_card3.add(Brand_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 60, 90, 30));
 
+        Install_Field.setBorder(null);
         Install_Field.addActionListener(this::Install_FieldjTextField5ActionPerformed);
         CE_solar_panel_card3.add(Install_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 110, 90, 30));
 
+        Output_Field.setBorder(null);
         Output_Field.addActionListener(this::Output_FieldjTextField6ActionPerformed);
         CE_solar_panel_card3.add(Output_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 160, 90, 30));
 
+        SunTime_Field.setBorder(null);
         SunTime_Field.addActionListener(this::SunTime_FieldActionPerformed);
         CE_solar_panel_card3.add(SunTime_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 210, 90, 30));
 
         PanelCount_Field.setText("0");
+        PanelCount_Field.setBorder(null);
         PanelCount_Field.addActionListener(this::PanelCount_FieldActionPerformed);
         CE_solar_panel_card3.add(PanelCount_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 50, 100, 30));
 
-        Brand_Selector_Label.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        Brand_Selector_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Brand_Selector_Label.setText("Select a brand or fill the fields to add a new one");
         CE_solar_panel_card3.add(Brand_Selector_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         Brand_Name_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Brand_Name_Label.setForeground(new java.awt.Color(190, 255, 140));
         Brand_Name_Label.setText("Brand name");
         CE_solar_panel_card3.add(Brand_Name_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, -1, -1));
 
         Install_Cost_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Install_Cost_Label.setForeground(new java.awt.Color(190, 255, 140));
         Install_Cost_Label.setText("Install Cost");
         CE_solar_panel_card3.add(Install_Cost_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, -1, -1));
 
         Output_Watt_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Output_Watt_Label.setForeground(new java.awt.Color(190, 255, 140));
         Output_Watt_Label.setText("Output watt");
         CE_solar_panel_card3.add(Output_Watt_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, -1, -1));
 
         Daily_Sun_Time_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Daily_Sun_Time_Label.setForeground(new java.awt.Color(190, 255, 140));
         Daily_Sun_Time_Label.setText("DailySunTime");
         CE_solar_panel_card3.add(Daily_Sun_Time_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, -1, -1));
 
         Panel_Count_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Panel_Count_Label.setForeground(new java.awt.Color(190, 255, 140));
         Panel_Count_Label.setText(" Panel Count");
         CE_solar_panel_card3.add(Panel_Count_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 50, 90, -1));
 
         Yearly_Electricity_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Yearly_Electricity_Label.setForeground(new java.awt.Color(190, 255, 140));
         Yearly_Electricity_Label.setText(" Yearly Electricity");
         CE_solar_panel_card3.add(Yearly_Electricity_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 80, -1, 20));
 
         Consumption_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Consumption_Label.setForeground(new java.awt.Color(190, 255, 140));
         Consumption_Label.setText(" Consumption");
         CE_solar_panel_card3.add(Consumption_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 100, 100, -1));
 
         Calculate_Button.setBackground(new java.awt.Color(46, 125, 50));
         Calculate_Button.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Calculate_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Calculate_Button.setText("Calculate");
+        Calculate_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_calculate_big.png"))); // NOI18N
         Calculate_Button.setBorderPainted(false);
+        Calculate_Button.setContentAreaFilled(false);
+        Calculate_Button.setFocusPainted(false);
         Calculate_Button.addActionListener(this::Calculate_ButtonActionPerformed);
-        CE_solar_panel_card3.add(Calculate_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 150, 100, 40));
+        CE_solar_panel_card3.add(Calculate_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 150, 100, 40));
 
         Electricity_Consumption_Field.setText("4000");
+        Electricity_Consumption_Field.setBorder(null);
         Electricity_Consumption_Field.addActionListener(this::Electricity_Consumption_FieldActionPerformed);
         CE_solar_panel_card3.add(Electricity_Consumption_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 90, 100, 30));
 
+        Saving_Text.setBorder(null);
         Display_Field.setViewportView(Saving_Text);
 
         CE_solar_panel_card3.add(Display_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 30, 240, 240));
 
         Add_Brand_Button.setBackground(new java.awt.Color(46, 125, 50));
         Add_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Add_Brand_Button.setText("Add Brand");
+        Add_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_add_brand_big.png"))); // NOI18N
+        Add_Brand_Button.setBorder(null);
         Add_Brand_Button.setBorderPainted(false);
+        Add_Brand_Button.setContentAreaFilled(false);
+        Add_Brand_Button.setFocusPainted(false);
         Add_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Add_Brand_Button.addActionListener(this::Add_Brand_ButtonActionPerformed);
         CE_solar_panel_card3.add(Add_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 50, 100, 40));
 
         Remove_Brand_Button.setBackground(new java.awt.Color(198, 40, 40));
         Remove_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Remove_Brand_Button.setText("Remove Brand");
+        Remove_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_remove_brand_big.png"))); // NOI18N
         Remove_Brand_Button.setBorderPainted(false);
+        Remove_Brand_Button.setContentAreaFilled(false);
+        Remove_Brand_Button.setFocusPainted(false);
         Remove_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Remove_Brand_Button.addActionListener(this::Remove_Brand_ButtonActionPerformed);
         CE_solar_panel_card3.add(Remove_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 100, 100, 40));
 
         Search_Brand_Button.setBackground(new java.awt.Color(84, 110, 122));
         Search_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Search_Brand_Button.setText("Search Brand");
+        Search_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_search_big.png"))); // NOI18N
         Search_Brand_Button.setBorderPainted(false);
+        Search_Brand_Button.setContentAreaFilled(false);
+        Search_Brand_Button.setFocusPainted(false);
         Search_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Search_Brand_Button.addActionListener(this::Search_Brand_ButtonActionPerformed);
         CE_solar_panel_card3.add(Search_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 150, 100, 40));
 
         Display_Brand_Button.setBackground(new java.awt.Color(84, 110, 122));
         Display_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Display_Brand_Button.setText("Display Brand");
+        Display_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_display_big.png"))); // NOI18N
         Display_Brand_Button.setBorderPainted(false);
+        Display_Brand_Button.setContentAreaFilled(false);
+        Display_Brand_Button.setFocusPainted(false);
         Display_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Display_Brand_Button.addActionListener(this::Display_Brand_ButtonActionPerformed);
         CE_solar_panel_card3.add(Display_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 200, 100, 40));
 
         Saving_Histort_Button.setBackground(new java.awt.Color(84, 110, 122));
         Saving_Histort_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Saving_Histort_Button.setText("Saving History");
+        Saving_Histort_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_saving_history_big.png"))); // NOI18N
         Saving_Histort_Button.setBorderPainted(false);
+        Saving_Histort_Button.setContentAreaFilled(false);
+        Saving_Histort_Button.setFocusPainted(false);
         Saving_Histort_Button.addActionListener(this::Saving_Histort_ButtonActionPerformed);
         CE_solar_panel_card3.add(Saving_Histort_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 0, 120, 20));
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/CE-solar.png"))); // NOI18N
+        CE_solar_panel_card3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 750, 280));
 
         CE_card_panel.add(CE_solar_panel_card3, "solarCard");
 
@@ -283,115 +322,146 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         CE_heat_pump_card.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         Heat_Brand_Selector.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select a brand", "Daikin", "Mitsubishi Electric", "Vaillant", "Samsung", "Bosch", "Viessmann" }));
+        Heat_Brand_Selector.setBorder(null);
         Heat_Brand_Selector.addActionListener(this::Heat_Brand_SelectorActionPerformed);
         CE_heat_pump_card.add(Heat_Brand_Selector, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 130, -1));
 
+        Heat_Brand_Field.setBorder(null);
         Heat_Brand_Field.addActionListener(this::Heat_Brand_FieldjTextField5ActionPerformed);
         CE_heat_pump_card.add(Heat_Brand_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 60, 90, 30));
 
+        Heat_Output_Field.setBorder(null);
         Heat_Output_Field.addActionListener(this::Heat_Output_FieldjTextField6ActionPerformed);
         CE_heat_pump_card.add(Heat_Output_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 160, 90, 30));
 
+        Heat_COP_Field.setBorder(null);
         Heat_COP_Field.addActionListener(this::Heat_COP_FieldActionPerformed);
         CE_heat_pump_card.add(Heat_COP_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 210, 90, 30));
 
         Heat_Unit_Count_Field.setText("0");
+        Heat_Unit_Count_Field.setBorder(null);
         Heat_Unit_Count_Field.addActionListener(this::Heat_Unit_Count_FieldActionPerformed);
         CE_heat_pump_card.add(Heat_Unit_Count_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 50, 100, 30));
 
-        Heat_Brand_Selector_Label.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        Heat_Brand_Selector_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Heat_Brand_Selector_Label.setText("Select a brand or fill the fields to add a new one");
         CE_heat_pump_card.add(Heat_Brand_Selector_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         Heat_Brand_Name_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Heat_Brand_Name_Label.setForeground(new java.awt.Color(190, 255, 140));
         Heat_Brand_Name_Label.setText("Brand name");
         CE_heat_pump_card.add(Heat_Brand_Name_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, -1, -1));
 
         Heat_Install_Cost_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Heat_Install_Cost_Label.setForeground(new java.awt.Color(190, 255, 140));
         Heat_Install_Cost_Label.setText("Install Cost");
         CE_heat_pump_card.add(Heat_Install_Cost_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, -1, -1));
 
         Heat_Output_Label.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        Heat_Output_Label.setForeground(new java.awt.Color(190, 255, 140));
         Heat_Output_Label.setText("Heating output");
         CE_heat_pump_card.add(Heat_Output_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, -1, -1));
 
         COP_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        COP_Label.setForeground(new java.awt.Color(190, 255, 140));
         COP_Label.setText("Performance");
         CE_heat_pump_card.add(COP_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 230, -1, -1));
 
         Heat_Panel_Count_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Heat_Panel_Count_Label.setForeground(new java.awt.Color(190, 255, 140));
         Heat_Panel_Count_Label.setText(" Units");
         CE_heat_pump_card.add(Heat_Panel_Count_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 50, 70, -1));
 
         Heat_Yearly_Electricity_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Heat_Yearly_Electricity_Label.setForeground(new java.awt.Color(190, 255, 140));
         Heat_Yearly_Electricity_Label.setText(" Yearly Heating");
         CE_heat_pump_card.add(Heat_Yearly_Electricity_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 80, 110, 20));
 
         kWh_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        kWh_Label.setForeground(new java.awt.Color(190, 255, 140));
         kWh_Label.setText(" kWh");
         CE_heat_pump_card.add(kWh_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 100, 80, -1));
 
         Heat_Calculate_Button.setBackground(new java.awt.Color(46, 125, 50));
         Heat_Calculate_Button.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Heat_Calculate_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Heat_Calculate_Button.setText("Calculate");
+        Heat_Calculate_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_calculate_big.png"))); // NOI18N
         Heat_Calculate_Button.setBorderPainted(false);
+        Heat_Calculate_Button.setContentAreaFilled(false);
+        Heat_Calculate_Button.setFocusPainted(false);
         Heat_Calculate_Button.addActionListener(this::Heat_Calculate_ButtonActionPerformed);
-        CE_heat_pump_card.add(Heat_Calculate_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 150, 100, 40));
+        CE_heat_pump_card.add(Heat_Calculate_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 150, 100, 40));
 
         Heat_Electricity_Consumption_Field.setText("12000");
+        Heat_Electricity_Consumption_Field.setBorder(null);
         Heat_Electricity_Consumption_Field.addActionListener(this::Heat_Electricity_Consumption_FieldActionPerformed);
         CE_heat_pump_card.add(Heat_Electricity_Consumption_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 90, 100, 30));
 
+        Heat_Saving_Text.setBorder(null);
         Heat_Display_Field.setViewportView(Heat_Saving_Text);
 
         CE_heat_pump_card.add(Heat_Display_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 30, 240, 240));
 
         Heat_Add_Brand_Button.setBackground(new java.awt.Color(46, 125, 50));
         Heat_Add_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Heat_Add_Brand_Button.setText("Add Brand");
+        Heat_Add_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_add_brand_big.png"))); // NOI18N
         Heat_Add_Brand_Button.setBorderPainted(false);
+        Heat_Add_Brand_Button.setContentAreaFilled(false);
+        Heat_Add_Brand_Button.setFocusPainted(false);
         Heat_Add_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Heat_Add_Brand_Button.addActionListener(this::Heat_Add_Brand_ButtonActionPerformed);
         CE_heat_pump_card.add(Heat_Add_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 50, 100, 40));
 
         Heat_Remove_Brand_Button.setBackground(new java.awt.Color(198, 40, 40));
         Heat_Remove_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Heat_Remove_Brand_Button.setText("Remove Brand");
+        Heat_Remove_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_remove_brand_big.png"))); // NOI18N
         Heat_Remove_Brand_Button.setBorderPainted(false);
+        Heat_Remove_Brand_Button.setContentAreaFilled(false);
+        Heat_Remove_Brand_Button.setFocusPainted(false);
         Heat_Remove_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Heat_Remove_Brand_Button.addActionListener(this::Heat_Remove_Brand_ButtonActionPerformed);
         CE_heat_pump_card.add(Heat_Remove_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 100, 100, 40));
 
         Heat_Search_Brand_Button.setBackground(new java.awt.Color(84, 110, 122));
         Heat_Search_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Heat_Search_Brand_Button.setText("Search Brand");
+        Heat_Search_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_search_big.png"))); // NOI18N
         Heat_Search_Brand_Button.setBorderPainted(false);
+        Heat_Search_Brand_Button.setContentAreaFilled(false);
+        Heat_Search_Brand_Button.setFocusPainted(false);
         Heat_Search_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Heat_Search_Brand_Button.addActionListener(this::Heat_Search_Brand_ButtonActionPerformed);
         CE_heat_pump_card.add(Heat_Search_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 150, 100, 40));
 
         Heat_Display_Brand_Button.setBackground(new java.awt.Color(84, 110, 122));
         Heat_Display_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Heat_Display_Brand_Button.setText("Display Brand");
+        Heat_Display_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_display_big.png"))); // NOI18N
         Heat_Display_Brand_Button.setBorderPainted(false);
+        Heat_Display_Brand_Button.setContentAreaFilled(false);
+        Heat_Display_Brand_Button.setFocusPainted(false);
         Heat_Display_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Heat_Display_Brand_Button.addActionListener(this::Heat_Display_Brand_ButtonActionPerformed);
         CE_heat_pump_card.add(Heat_Display_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 200, 100, 40));
 
         Heat_Saving_Histort_Button.setBackground(new java.awt.Color(84, 110, 122));
         Heat_Saving_Histort_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Heat_Saving_Histort_Button.setText("Saving History");
+        Heat_Saving_Histort_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_saving_history_big.png"))); // NOI18N
         Heat_Saving_Histort_Button.setBorderPainted(false);
+        Heat_Saving_Histort_Button.setContentAreaFilled(false);
+        Heat_Saving_Histort_Button.setFocusPainted(false);
         Heat_Saving_Histort_Button.addActionListener(this::Heat_Saving_Histort_ButtonActionPerformed);
         CE_heat_pump_card.add(Heat_Saving_Histort_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 0, 120, 20));
 
         COP_Label1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        COP_Label1.setForeground(new java.awt.Color(190, 255, 140));
         COP_Label1.setText("Coefficient of ");
         CE_heat_pump_card.add(COP_Label1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, -1, -1));
 
+        Heat_Install_Field.setBorder(null);
         Heat_Install_Field.addActionListener(this::Heat_Install_FieldjTextField5ActionPerformed);
         CE_heat_pump_card.add(Heat_Install_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 110, 90, 30));
+
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/CE-heat.png"))); // NOI18N
+        CE_heat_pump_card.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 750, 280));
 
         CE_card_panel.add(CE_heat_pump_card, "heatCard");
 
@@ -399,124 +469,159 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         CE_wind_panel_card.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         Wind_Brand_Selector.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select a brand", "Aeolos", "Bergey", "Ampair", "Quiet Revolution", "Eoltec", "Southwest Windpower" }));
+        Wind_Brand_Selector.setBorder(null);
         Wind_Brand_Selector.addActionListener(this::Wind_Brand_SelectorActionPerformed);
         CE_wind_panel_card.add(Wind_Brand_Selector, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 130, -1));
 
+        Wind_Brand_Field.setBorder(null);
         Wind_Brand_Field.addActionListener(this::Wind_Brand_FieldjTextField5ActionPerformed);
         CE_wind_panel_card.add(Wind_Brand_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 60, 90, 30));
 
+        Wind_Output_Field.setBorder(null);
         Wind_Output_Field.addActionListener(this::Wind_Output_FieldjTextField6ActionPerformed);
         CE_wind_panel_card.add(Wind_Output_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 160, 90, 30));
 
+        Wind_WindTime_Field.setBorder(null);
         Wind_WindTime_Field.addActionListener(this::Wind_WindTime_FieldActionPerformed);
         CE_wind_panel_card.add(Wind_WindTime_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 210, 90, 30));
 
         Wind_Unit_Count_Field.setText("0");
+        Wind_Unit_Count_Field.setBorder(null);
         Wind_Unit_Count_Field.addActionListener(this::Wind_Unit_Count_FieldActionPerformed);
         CE_wind_panel_card.add(Wind_Unit_Count_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 50, 100, 30));
 
-        Wind_Brand_Selector_Label.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        Wind_Brand_Selector_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Wind_Brand_Selector_Label.setText("Select a brand or fill the fields to add a new one");
         CE_wind_panel_card.add(Wind_Brand_Selector_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         Wind_Brand_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Wind_Brand_Label.setForeground(new java.awt.Color(190, 255, 140));
         Wind_Brand_Label.setText("Brand name");
         CE_wind_panel_card.add(Wind_Brand_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, -1, -1));
 
         Wind_Install_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Wind_Install_Label.setForeground(new java.awt.Color(190, 255, 140));
         Wind_Install_Label.setText("Install Cost");
         CE_wind_panel_card.add(Wind_Install_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, -1, -1));
 
         Wind_Output_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Wind_Output_Label.setForeground(new java.awt.Color(190, 255, 140));
         Wind_Output_Label.setText("Output Watt");
         CE_wind_panel_card.add(Wind_Output_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, -1, -1));
 
         Time_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Time_Label.setForeground(new java.awt.Color(190, 255, 140));
         Time_Label.setText("Time");
         CE_wind_panel_card.add(Time_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 230, -1, -1));
 
         Wind_Unit_Count_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Wind_Unit_Count_Label.setForeground(new java.awt.Color(190, 255, 140));
         Wind_Unit_Count_Label.setText(" Units");
         CE_wind_panel_card.add(Wind_Unit_Count_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 50, 90, -1));
 
         Wind_Yearly_Electricity.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Wind_Yearly_Electricity.setForeground(new java.awt.Color(190, 255, 140));
         Wind_Yearly_Electricity.setText(" Yearly Electricity");
         CE_wind_panel_card.add(Wind_Yearly_Electricity, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 80, 120, 20));
 
         Wind_Consumption_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Wind_Consumption_Label.setForeground(new java.awt.Color(190, 255, 140));
         Wind_Consumption_Label.setText(" Consumption");
         CE_wind_panel_card.add(Wind_Consumption_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 100, 100, -1));
 
         Wind_Calculate_Button.setBackground(new java.awt.Color(46, 125, 50));
         Wind_Calculate_Button.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Wind_Calculate_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Wind_Calculate_Button.setText("Calculate");
+        Wind_Calculate_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_calculate_big.png"))); // NOI18N
         Wind_Calculate_Button.setBorderPainted(false);
+        Wind_Calculate_Button.setContentAreaFilled(false);
+        Wind_Calculate_Button.setFocusPainted(false);
         Wind_Calculate_Button.addActionListener(this::Wind_Calculate_ButtonActionPerformed);
-        CE_wind_panel_card.add(Wind_Calculate_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 150, 100, 40));
+        CE_wind_panel_card.add(Wind_Calculate_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 150, 100, 40));
 
         Wind_Electricity_Consumption_Field.setText("12000");
+        Wind_Electricity_Consumption_Field.setBorder(null);
         Wind_Electricity_Consumption_Field.addActionListener(this::Wind_Electricity_Consumption_FieldActionPerformed);
         CE_wind_panel_card.add(Wind_Electricity_Consumption_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 90, 100, 30));
 
+        Wind_Saving_Text.setBorder(null);
         Wind_Display_Field.setViewportView(Wind_Saving_Text);
 
         CE_wind_panel_card.add(Wind_Display_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 30, 240, 240));
 
         Wind_Add_Brand_Button.setBackground(new java.awt.Color(46, 125, 50));
         Wind_Add_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Wind_Add_Brand_Button.setText("Add Brand");
+        Wind_Add_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_add_brand_big.png"))); // NOI18N
         Wind_Add_Brand_Button.setBorderPainted(false);
+        Wind_Add_Brand_Button.setContentAreaFilled(false);
+        Wind_Add_Brand_Button.setFocusPainted(false);
         Wind_Add_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Wind_Add_Brand_Button.addActionListener(this::Wind_Add_Brand_ButtonActionPerformed);
         CE_wind_panel_card.add(Wind_Add_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 50, 100, 40));
 
         Wind_Remove_Brand_Button.setBackground(new java.awt.Color(198, 40, 40));
         Wind_Remove_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Wind_Remove_Brand_Button.setText("Remove Brand");
+        Wind_Remove_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_remove_brand_big.png"))); // NOI18N
         Wind_Remove_Brand_Button.setBorderPainted(false);
+        Wind_Remove_Brand_Button.setContentAreaFilled(false);
+        Wind_Remove_Brand_Button.setFocusPainted(false);
         Wind_Remove_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Wind_Remove_Brand_Button.addActionListener(this::Wind_Remove_Brand_ButtonActionPerformed);
         CE_wind_panel_card.add(Wind_Remove_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 100, 100, 40));
 
         Wind_Search_Brand_Button.setBackground(new java.awt.Color(84, 110, 122));
         Wind_Search_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Wind_Search_Brand_Button.setText("Search Brand");
+        Wind_Search_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_search_big.png"))); // NOI18N
         Wind_Search_Brand_Button.setBorderPainted(false);
+        Wind_Search_Brand_Button.setContentAreaFilled(false);
+        Wind_Search_Brand_Button.setFocusPainted(false);
         Wind_Search_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Wind_Search_Brand_Button.addActionListener(this::Wind_Search_Brand_ButtonActionPerformed);
         CE_wind_panel_card.add(Wind_Search_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 150, 100, 40));
 
         Wind_Display_Brand_Button.setBackground(new java.awt.Color(84, 110, 122));
         Wind_Display_Brand_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Wind_Display_Brand_Button.setText("Display Brand");
+        Wind_Display_Brand_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_display_big.png"))); // NOI18N
         Wind_Display_Brand_Button.setBorderPainted(false);
+        Wind_Display_Brand_Button.setContentAreaFilled(false);
+        Wind_Display_Brand_Button.setFocusPainted(false);
         Wind_Display_Brand_Button.setMargin(new java.awt.Insets(0, 0, 0, 0));
         Wind_Display_Brand_Button.addActionListener(this::Wind_Display_Brand_ButtonActionPerformed);
         CE_wind_panel_card.add(Wind_Display_Brand_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 200, 100, 40));
 
         Wind_Saving_Histort_Button.setBackground(new java.awt.Color(84, 110, 122));
         Wind_Saving_Histort_Button.setForeground(new java.awt.Color(242, 242, 242));
-        Wind_Saving_Histort_Button.setText("Saving History");
+        Wind_Saving_Histort_Button.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_saving_history_big.png"))); // NOI18N
         Wind_Saving_Histort_Button.setBorderPainted(false);
+        Wind_Saving_Histort_Button.setContentAreaFilled(false);
+        Wind_Saving_Histort_Button.setFocusPainted(false);
         Wind_Saving_Histort_Button.addActionListener(this::Wind_Saving_Histort_ButtonActionPerformed);
         CE_wind_panel_card.add(Wind_Saving_Histort_Button, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 0, 120, 20));
 
         Daily_Wind_Label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Daily_Wind_Label.setForeground(new java.awt.Color(190, 255, 140));
         Daily_Wind_Label.setText("Daily Wind");
         CE_wind_panel_card.add(Daily_Wind_Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, -1, -1));
 
+        Wind_Install_Field.setBorder(null);
         Wind_Install_Field.addActionListener(this::Wind_Install_FieldjTextField5ActionPerformed);
         CE_wind_panel_card.add(Wind_Install_Field, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 110, 90, 30));
+
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/CE-wind.png"))); // NOI18N
+        CE_wind_panel_card.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 760, 280));
 
         CE_card_panel.add(CE_wind_panel_card, "windCard");
 
         CE_panel.add(CE_card_panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 200, 750, 280));
 
         Info_Field.setEditable(false);
+        Info_Field.setBorder(null);
         jScrollPane1.setViewportView(Info_Field);
 
         CE_panel.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 80, 610, 50));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/CE-main.png"))); // NOI18N
+        CE_panel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 500));
 
         getContentPane().add(CE_panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 500));
 
@@ -524,24 +629,28 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    // Navigation: shows the solar card and its info text
     private void CE_solar_panel_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CE_solar_panel_buttonActionPerformed
         // TODO add your handling code here:
         ((java.awt.CardLayout) CE_card_panel.getLayout()).show(CE_card_panel, "solarCard");
         Info_Field.setText("Solar Panels: Compare panel brands, enter how many panels you want and your yearly electricity use, and see your yearly savings and payback time.");
     }//GEN-LAST:event_CE_solar_panel_buttonActionPerformed
 
+    // Navigation: shows the wind card and its info text
     private void CE_wind_panel_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CE_wind_panel_buttonActionPerformed
         // TODO add your handling code here:
         ((java.awt.CardLayout) CE_card_panel.getLayout()).show(CE_card_panel, "windCard");
         Info_Field.setText("Wind Turbines: Compare small turbine brands. Electricity you use at home saves money on your bill and any surplus is sold back to the grid.");
     }//GEN-LAST:event_CE_wind_panel_buttonActionPerformed
 
+    // Navigation: shows the heat pump card and its info text
     private void CE_heat_pump_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CE_heat_pump_buttonActionPerformed
         // TODO add your handling code here:
         ((java.awt.CardLayout) CE_card_panel.getLayout()).show(CE_card_panel, "heatCard");
         Info_Field.setText("Heat Pumps: Compare heat pump brands, enter your yearly heating demand and see how much cheaper heating becomes compared to a gas boiler.");
     }//GEN-LAST:event_CE_heat_pump_buttonActionPerformed
 
+    // Goes back to the main menu and closes this window
     private void CE_back_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CE_back_buttonActionPerformed
         // TODO add your handling code here:
         HomeEnergyManagerApp homeEnergyManagerApp = new HomeEnergyManagerApp();
@@ -569,6 +678,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_PanelCount_FieldActionPerformed
 
+    // Validates input, calculates through Calculable, shows and saves the result
     private void Calculate_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Calculate_ButtonActionPerformed
         // TODO add your handling code here:
         int panelCount;
@@ -588,8 +698,14 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
             solar.setPanelCount(panelCount);
             electricityConsumption = Double.parseDouble(Electricity_Consumption_Field.getText().trim());
 
-            if (panelCount <= 0 || electricityConsumption <= 0) {
+            if (panelCount <= 0 && electricityConsumption <= 0) {
                 JOptionPane.showMessageDialog(null, "Values must be greater than 0");   
+                return;
+            }else if (panelCount <= 0) {
+                JOptionPane.showMessageDialog(null, "Panel count must be greater than 0");   
+                return;
+            }else if (electricityConsumption <= 0) {
+                JOptionPane.showMessageDialog(null, "Electricity consumption must be greater than 0");   
                 return;
             }
             
@@ -604,16 +720,17 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_Calculate_ButtonActionPerformed
 
+    // Fills the text fields with the selected brand, or clears them
     private void Solar_Brand_SelectorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Solar_Brand_SelectorActionPerformed
         // TODO add your handling code here:
         int index = Solar_Brand_Selector.getSelectedIndex();
         if (index < 0) return;
         if(index == 0){
     
-        Brand_Field.setText("");
-        Install_Field.setText("");
-        Output_Field.setText("");
-        SunTime_Field.setText("");
+            Brand_Field.setText("");
+            Install_Field.setText("");
+            Output_Field.setText("");
+            SunTime_Field.setText("");
     
         }else{
             
@@ -631,6 +748,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Electricity_Consumption_FieldActionPerformed
 
+    // Delete: asks for confirmation, then removes from the ArrayList and combo box
     private void Remove_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Remove_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         int index = Solar_Brand_Selector.getSelectedIndex();
@@ -654,6 +772,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_Remove_Brand_ButtonActionPerformed
 
+    // Display: loops through the ArrayList and shows all brands
     private void Display_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Display_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         if (OptionManager.solar.size() <= 1){
@@ -667,7 +786,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         for (int i = 1; i < OptionManager.solar.size(); i++) {
             
             SolarPanel p = OptionManager.solar.get(i);
-            sb.append(i).append(". ").append(p.getBrand()).append(" - ").append(p.getName()).append("\n").append("   Cost: ").append(p.getInstallCost()).append(" €").append(", Output: ").append(p.getOutputWatt()).append(" W").append(", Sun: ").append((int) p.getDailySunTime()).append("\n\n");
+            sb.append(i).append(". ").append(p.getBrand()).append(" - ").append(p.getName()).append("\n").append("    Cost: ").append(p.getInstallCost()).append(" €").append("\n    Output: ").append(p.getOutputWatt()).append(" W").append("\n    Sun Time: ").append((int) p.getDailySunTime()).append("\n\n");
             
         }
         
@@ -675,6 +794,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         
     }//GEN-LAST:event_Display_Brand_ButtonActionPerformed
 
+    // Search: selects the first brand name containing the typed text
     private void Search_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Search_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         String txt = Brand_Field.getText().trim().toLowerCase();
@@ -698,6 +818,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         
     }//GEN-LAST:event_Search_Brand_ButtonActionPerformed
 
+    // Add: checks the input, creates a new object and adds it to the list
     private void Add_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Add_Brand_ButtonActionPerformed
         // TODO add your handling code here: 
         try {
@@ -728,11 +849,12 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         
     }//GEN-LAST:event_Add_Brand_ButtonActionPerformed
 
+    // File reading: reads the saved results line by line
     private void Saving_Histort_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Saving_Histort_ButtonActionPerformed
         // TODO add your handling code here:
         StringBuilder sb = new StringBuilder();
         
-        try (BufferedReader br = new BufferedReader(new FileReader("SP_Data.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("src/homeenergymanagerapp/cleanEnergy/Data/SP_Data.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
                 sb.append(line).append("\n");
@@ -747,6 +869,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         
     }//GEN-LAST:event_Saving_Histort_ButtonActionPerformed
 
+    // Fills the text fields with the selected brand, or clears them
     private void Heat_Brand_SelectorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Heat_Brand_SelectorActionPerformed
         // TODO add your handling code here:
         int index = Heat_Brand_Selector.getSelectedIndex();
@@ -784,6 +907,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Heat_Unit_Count_FieldActionPerformed
 
+    // Validates input, calculates through Calculable, shows and saves the result
     private void Heat_Calculate_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Heat_Calculate_ButtonActionPerformed
         // TODO add your handling code here:
         int count;
@@ -803,8 +927,14 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
             pump.setUnitCount(count);
             heatingKwh = Double.parseDouble(Heat_Electricity_Consumption_Field.getText().trim());
 
-            if (count <= 0 || heatingKwh <= 0) {
+            if (count <= 0 && heatingKwh <= 0) {
                 JOptionPane.showMessageDialog(null, "Values must be greater than 0");   
+                return;
+            }else if (count <= 0) {
+                JOptionPane.showMessageDialog(null, "Count must be greater than 0");   
+                return;
+            }else if (heatingKwh <= 0) {
+                JOptionPane.showMessageDialog(null, "HeatingKwh must be greater than 0");   
                 return;
             }
             
@@ -823,6 +953,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Heat_Electricity_Consumption_FieldActionPerformed
 
+    // Add: checks the input, creates a new object and adds it to the list
     private void Heat_Add_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Heat_Add_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         try {
@@ -851,6 +982,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_Heat_Add_Brand_ButtonActionPerformed
 
+    // Delete: asks for confirmation, then removes the brand from the list
     private void Heat_Remove_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Heat_Remove_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         int index = Heat_Brand_Selector.getSelectedIndex();
@@ -874,6 +1006,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_Heat_Remove_Brand_ButtonActionPerformed
 
+    // Search: selects the first brand name containing the typed text
     private void Heat_Search_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Heat_Search_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         String txt = Heat_Brand_Field.getText().trim().toLowerCase();
@@ -896,6 +1029,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_Heat_Search_Brand_ButtonActionPerformed
 
+    // Display: loops through the ArrayList and shows all brands
     private void Heat_Display_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Heat_Display_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         if (OptionManager.heatPump.size() <= 1){
@@ -909,18 +1043,19 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         for (int i = 1; i < OptionManager.heatPump.size(); i++) {
             
             HeatPump p = OptionManager.heatPump.get(i);
-            sb.append(i).append(". ").append(p.getBrand()).append(" - ").append(p.getName()).append("\n").append("   Cost: ").append(p.getInstallCost()).append(" €").append(", Output: ").append(p.getOutputWatt()).append(" W").append(", COP: ").append((int) p.getCop()).append("\n\n");
+            sb.append(i).append(". ").append(p.getBrand()).append(" - ").append(p.getName()).append("\n").append("    Cost: ").append(p.getInstallCost()).append(" €").append("\n    Output: ").append(p.getOutputWatt()).append(" W").append("\n    COP: ").append(p.getCop()).append("\n\n");
             
         }
         
         Heat_Saving_Text.setText(sb.toString());
     }//GEN-LAST:event_Heat_Display_Brand_ButtonActionPerformed
 
+    // File reading: reads the saved results line by line
     private void Heat_Saving_Histort_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Heat_Saving_Histort_ButtonActionPerformed
         // TODO add your handling code here:
         StringBuilder sb = new StringBuilder();
         
-        try (BufferedReader br = new BufferedReader(new FileReader("HP_Data.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("src/homeenergymanagerapp/cleanEnergy/Data/HP_Data.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
                 sb.append(line).append("\n");
@@ -937,6 +1072,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Heat_Install_FieldjTextField5ActionPerformed
 
+    // Fills the text fields with the selected brand, or clears them
     private void Wind_Brand_SelectorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Wind_Brand_SelectorActionPerformed
         // TODO add your handling code here:
         int index = Wind_Brand_Selector.getSelectedIndex();
@@ -974,6 +1110,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Wind_Unit_Count_FieldActionPerformed
 
+    // Validates input, calculates through Calculable, shows and saves the result
     private void Wind_Calculate_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Wind_Calculate_ButtonActionPerformed
         // TODO add your handling code here:
         int count;
@@ -993,8 +1130,14 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
             turbine.setTurbineCount(count);
             electricityConsumption = Double.parseDouble(Wind_Electricity_Consumption_Field.getText().trim());
 
-            if (count <= 0 || electricityConsumption <= 0) {
+            if (count <= 0 && electricityConsumption <= 0) {
                 JOptionPane.showMessageDialog(null, "Values must be greater than 0");   
+                return;
+            }else if (count <= 0) {
+                JOptionPane.showMessageDialog(null, "Count must be greater than 0");   
+                return;
+            }else if (electricityConsumption <= 0) {
+                JOptionPane.showMessageDialog(null, "Consumption must be greater than 0");   
                 return;
             }
             
@@ -1013,6 +1156,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Wind_Electricity_Consumption_FieldActionPerformed
 
+    // Add: checks the input, creates a new object and adds it to the list
     private void Wind_Add_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Wind_Add_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         try {
@@ -1041,6 +1185,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_Wind_Add_Brand_ButtonActionPerformed
 
+    // Delete: asks for confirmation, then removes the brand from the list
     private void Wind_Remove_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Wind_Remove_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         int index = Wind_Brand_Selector.getSelectedIndex();
@@ -1064,6 +1209,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_Wind_Remove_Brand_ButtonActionPerformed
 
+    // Search: selects the first brand name containing the typed text
     private void Wind_Search_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Wind_Search_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         String txt = Wind_Brand_Field.getText().trim().toLowerCase();
@@ -1086,6 +1232,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_Wind_Search_Brand_ButtonActionPerformed
 
+    // Display: loops through the ArrayList and shows all brands
     private void Wind_Display_Brand_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Wind_Display_Brand_ButtonActionPerformed
         // TODO add your handling code here:
         if (OptionManager.windturbine.size() <= 1){
@@ -1099,17 +1246,18 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         for (int i = 1; i < OptionManager.windturbine.size(); i++) {
             
             WindTurbine w = OptionManager.windturbine.get(i);
-            sb.append(i).append(". ").append(w.getBrand()).append(" - ").append(w.getName()).append("\n").append("   Cost: ").append(w.getInstallCost()).append(" €").append(", Output: ").append(w.getOutputWatt()).append(" W").append(", Wind: ").append((int) w.getDailyWindTime()).append(" h/day\n\n");            
+            sb.append(i).append(". ").append(w.getBrand()).append(" - ").append(w.getName()).append("\n").append("    Cost: ").append(w.getInstallCost()).append(" €").append("\n    Output: ").append(w.getOutputWatt()).append(" W").append("\n    Wind: ").append((int) w.getDailyWindTime()).append(" h/day\n\n");            
         }
         
         Wind_Saving_Text.setText(sb.toString());
     }//GEN-LAST:event_Wind_Display_Brand_ButtonActionPerformed
 
+    // File reading: reads the saved results line by line
     private void Wind_Saving_Histort_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Wind_Saving_Histort_ButtonActionPerformed
         // TODO add your handling code here:
         StringBuilder sb = new StringBuilder();
         
-        try (BufferedReader br = new BufferedReader(new FileReader("WT_Data.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("src/homeenergymanagerapp/cleanEnergy/Data/WT_Data.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
                 sb.append(line).append("\n");
@@ -1234,6 +1382,10 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
     private javax.swing.JTextField Wind_WindTime_Field;
     private javax.swing.JLabel Wind_Yearly_Electricity;
     private javax.swing.JLabel Yearly_Electricity_Label;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel kWh_Label;
     // End of variables declaration//GEN-END:variables

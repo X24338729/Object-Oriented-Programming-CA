@@ -4,6 +4,8 @@
  */
 package homeenergymanagerapp;
 
+import consumption.ConsumptionTrackerFrame;
+import homeenergymanagerapp.appliances.ApplianceManager;
 import homeenergymanagerapp.cleanEnergy.CleanEnergyApp;
 
 /**
@@ -19,23 +21,7 @@ public class HomeEnergyManagerAppGUI extends javax.swing.JFrame {
      */
     public HomeEnergyManagerAppGUI() {
         initComponents();
-        String t = "Welcome to Home Energy Manager\n"
-                + "\n"
-                + "Our project supports UN Sustainable Development Goal 7: Affordable and Clean Energy.\n"
-                + "\n"
-                + "The idea is simple: track energy, save energy, switch to clean energy.\n"
-                + "\n"
-                + "1. Consumption Tracker\n"
-                + "Record your monthly electricity and gas usage and bills, view them, search by month and delete entries.\n"
-                + "\n"
-                + "2. Appliances and Savings (WattWise)\n"
-                + "Add your household appliances with their watts and daily hours, see which ones use the most energy and get tips to save.\n"
-                + "\n"
-                + "3. Clean Energy Guide\n"
-                + "Explore options such as solar panels, wind turbines and heat pumps, search by budget or type, compare cost and payback period, and save your favourites.\n"
-                + "\n"
-                + "Choose a section using the buttons below.";
-        homeAppText.setText(t);
+
     }
 
     /**
@@ -52,38 +38,34 @@ public class HomeEnergyManagerAppGUI extends javax.swing.JFrame {
         SavingApp_button = new javax.swing.JButton();
         CleanEnergyApp_button = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        homeAppText = new javax.swing.JTextPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        WattWiseApp_button.setText("Consumption Tracker");
         WattWiseApp_button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        WattWiseApp_button.setBorderPainted(false);
+        WattWiseApp_button.setContentAreaFilled(false);
+        WattWiseApp_button.setFocusPainted(false);
         WattWiseApp_button.addActionListener(this::WattWiseApp_buttonActionPerformed);
-        jPanel1.add(WattWiseApp_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 400, 130, 40));
+        jPanel1.add(WattWiseApp_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 190, 170, 150));
 
-        SavingApp_button.setText("Appliances & Savings");
         SavingApp_button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        SavingApp_button.setBorderPainted(false);
+        SavingApp_button.setContentAreaFilled(false);
+        SavingApp_button.setFocusPainted(false);
         SavingApp_button.addActionListener(this::SavingApp_buttonActionPerformed);
-        jPanel1.add(SavingApp_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 400, 130, 40));
+        jPanel1.add(SavingApp_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 190, 160, 150));
 
-        CleanEnergyApp_button.setText("Clean Energy Guide");
         CleanEnergyApp_button.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        CleanEnergyApp_button.setBorderPainted(false);
+        CleanEnergyApp_button.setContentAreaFilled(false);
+        CleanEnergyApp_button.setFocusPainted(false);
         CleanEnergyApp_button.addActionListener(this::CleanEnergyApp_buttonActionPerformed);
-        jPanel1.add(CleanEnergyApp_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 400, 130, 40));
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        jPanel1.add(CleanEnergyApp_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 190, 170, 150));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel2.setText("Home Energy Manager");
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 10, 290, 40));
-
-        homeAppText.setEditable(false);
-        jScrollPane1.setViewportView(homeAppText);
-
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 580, 340));
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mainMenu2.png"))); // NOI18N
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 450));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -102,7 +84,7 @@ public class HomeEnergyManagerAppGUI extends javax.swing.JFrame {
 
     private void SavingApp_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SavingApp_buttonActionPerformed
         // TODO add your handling code here:
-        SavingApp savingApp = new SavingApp();
+        ApplianceManager savingApp = new ApplianceManager();
         savingApp.startGUI();
         this.dispose();
     }//GEN-LAST:event_SavingApp_buttonActionPerformed
@@ -116,7 +98,7 @@ public class HomeEnergyManagerAppGUI extends javax.swing.JFrame {
 
     private void WattWiseApp_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_WattWiseApp_buttonActionPerformed
         // TODO add your handling code here:
-        WattWiseApp wattWiseApp = new WattWiseApp();
+        ConsumptionTrackerFrame wattWiseApp = new ConsumptionTrackerFrame();
         wattWiseApp.startGUI();
         this.dispose();
     }//GEN-LAST:event_WattWiseApp_buttonActionPerformed
@@ -150,10 +132,7 @@ public class HomeEnergyManagerAppGUI extends javax.swing.JFrame {
     private javax.swing.JButton CleanEnergyApp_button;
     private javax.swing.JButton SavingApp_button;
     private javax.swing.JButton WattWiseApp_button;
-    private javax.swing.JTextPane homeAppText;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }

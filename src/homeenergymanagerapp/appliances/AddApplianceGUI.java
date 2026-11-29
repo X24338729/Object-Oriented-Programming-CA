@@ -20,6 +20,7 @@ public class AddApplianceGUI extends javax.swing.JFrame {
      */
     public AddApplianceGUI() {
     initComponents();
+    BackgroundHelper.setBackground(this, "add_appliance_bg.png");
     // until the user picks a type, the type-specific fields are closed
     tempTF.setEditable(false);
     timerCB.setEnabled(false);
