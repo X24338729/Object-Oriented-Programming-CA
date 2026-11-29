@@ -1043,7 +1043,7 @@ public class CleanEnergyGUI extends javax.swing.JFrame {
         for (int i = 1; i < OptionManager.heatPump.size(); i++) {
             
             HeatPump p = OptionManager.heatPump.get(i);
-            sb.append(i).append(". ").append(p.getBrand()).append(" - ").append(p.getName()).append("\n").append("    Cost: ").append(p.getInstallCost()).append(" €").append("\n    Output: ").append(p.getOutputWatt()).append(" W").append("\n    COP: ").append((int) p.getCop()).append("\n\n");
+            sb.append(i).append(". ").append(p.getBrand()).append(" - ").append(p.getName()).append("\n").append("    Cost: ").append(p.getInstallCost()).append(" €").append("\n    Output: ").append(p.getOutputWatt()).append(" W").append("\n    COP: ").append(p.getCop()).append("\n\n");
             
         }
         
